@@ -16,6 +16,8 @@ The private Duck Sans font package is not included in this fork; the app uses sy
 
 For local development, copy `iOS/Configuration/ExternalDeveloper.example.xcconfig` to `iOS/Configuration/ExternalDeveloper.xcconfig` and set a unique bundle identifier and app-group prefix. The local file is gitignored. Set `DEVELOPMENT_TEAM` in your build environment only when signing with your own Apple Developer account. Unsigned builds should disable code signing in the build configuration.
 
+A Codemagic workflow named `pinbrowser-ios-unsigned` is included in `codemagic.yaml`. It resolves packages, archives the `iOS Browser` scheme without signing, and packages `PinBrowser.ipa`. The resulting IPA is unsigned and must be re-signed before installation on a standard iPhone. The workflow has not yet been run against Codemagic.
+
 ### macOS developer details
 
 If you're not part of the DuckDuckGo team, go to Signing & Capabilities to select your team and custom bundle identifier.
