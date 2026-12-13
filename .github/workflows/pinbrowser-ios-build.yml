@@ -1,0 +1,70 @@
+name: PinBrowser iOS Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinbrowser-ios-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build unsigned iOS IPA
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - name: Check out PinBrowser and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Configure PinBrowser identifiers
+        run: cp iOS/Configuration/ExternalDeveloper.example.xcconfig iOS/Configuration/ExternalDeveloper.xcconfig
+
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -workspace DuckDuckGo.xcworkspace -scheme "iOS Browser"
+
+      - name: Archive unsigned iOS app
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild archive \
+            -workspace DuckDuckGo.xcworkspace \
+            -scheme "iOS Browser" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$GITHUB_WORKSPACE/build/PinBrowser.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" 2>&1 | tee build/archive.log
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/PinBrowser.xcarchive/Products/Applications/DuckDuckGo.app"
+          test -d "$APP_PATH"
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/PinBrowser.app
+          (cd build && /usr/bin/zip -qry PinBrowser.ipa Payload)
+          test -s build/PinBrowser.ipa
+
+      - name: Upload unsigned IPA and build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PinBrowser-iOS-${{ github.run_number }}
+          path: |
+            build/PinBrowser.ipa
+            build/archive.log
+          if-no-files-found: warn
+          retention-days: 14
