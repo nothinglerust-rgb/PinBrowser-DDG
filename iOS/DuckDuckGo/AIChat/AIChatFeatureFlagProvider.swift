@@ -18,39 +18,21 @@
 //
 
 import AIChat
-import PrivacyConfig
-import Core
 import FeatureFlags_iOS
 
 struct AIChatFeatureFlagProvider: AIChatFeatureFlagProviding {
 
-    private let featureFlagger: FeatureFlagger
+    init(featureFlagger _: FeatureFlagger) {}
 
-    init(featureFlagger: FeatureFlagger) {
-        self.featureFlagger = featureFlagger
-    }
+    func isAIChatSyncEnabled() -> Bool { false }
 
-    func isAIChatSyncEnabled() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.aiChatSync)
-    }
+    func supportsSyncChatsDeletion() -> Bool { false }
 
-    func supportsSyncChatsDeletion() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.supportsSyncChatsDeletion)
-    }
+    func supportsSyncChatsUpdate() -> Bool { false }
 
-    func supportsSyncChatsUpdate() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.supportsSyncChatsUpdate)
-    }
+    func isNativeDataAccessEnabled() -> Bool { false }
 
-    func isNativeDataAccessEnabled() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.aiChatNativeDataAccess)
-    }
+    func isNativeDataStorageEnabled() -> Bool { false }
 
-    func isNativeDataStorageEnabled() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.aiChatNativeStorage)
-    }
-
-    func isHomepageChatSuggestionsEnabled() -> Bool {
-        featureFlagger.isFeatureOn(for: FeatureFlag.aiChatHomepageChatSuggestions)
-    }
+    func isHomepageChatSuggestionsEnabled() -> Bool { false }
 }

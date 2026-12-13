@@ -1,0 +1,8 @@
+// Copy to ExternalDeveloper.xcconfig for local development.
+// The actual ExternalDeveloper.xcconfig is intentionally gitignored.
+// Set DEVELOPMENT_TEAM only when signing with your Apple Developer account.
+DEVELOPMENT_TEAM =
+APP_ID = com.nothinglerust.pinbrowser
+GROUP_ID_PREFIX = group.com.nothinglerust.pinbrowser
+CODE_SIGN_STYLE = Automatic
+PROVISIONING_PROFILE_SPECIFIER =

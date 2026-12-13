@@ -10,22 +10,11 @@ We use submodules, so you will need to bring them into the project in order to b
 
 Run `git submodule update --init --recursive`
 
-### External contributors: Duck Sans package
+### External iOS fork builds
 
-The project depends on a private `DuckSansFont` Swift package that ships our licensed Duck Sans typeface. The repository is private, so building a fork without access will fail at SPM resolution. To build as an external contributor, remove the package before building:
+The private Duck Sans font package is not included in this fork; the app uses system font fallbacks. The Xcode project and Swift package lockfile have both been updated to avoid resolving that private dependency.
 
-1. Open `iOS/DuckDuckGo-iOS.xcodeproj` (or the workspace) in Xcode.
-2. Select the project in the Project Navigator, then open the **Package Dependencies** tab.
-3. Select **DuckSansFont** and click the **−** button to remove it. The app will fall back to the system font at runtime.
-4. Clean and rebuild the project.
-
-### iOS developer details
-
-If you're not part of the DuckDuckGo team, you should provide your Apple developer account id, app id, and group id prefix in an `ExternalDeveloper.xcconfig` file. To do that:
-
-1. Run `cp iOS/Configuration/DuckDuckGoDeveloper.xcconfig iOS/Configuration/ExternalDeveloper.xcconfig`
-2. Edit `iOS/Configuration/ExternalDeveloper.xcconfig` and change the values of all fields
-3. Clean and rebuild the project
+For local development, copy `iOS/Configuration/ExternalDeveloper.example.xcconfig` to `iOS/Configuration/ExternalDeveloper.xcconfig` and set a unique bundle identifier and app-group prefix. The local file is gitignored. Set `DEVELOPMENT_TEAM` in your build environment only when signing with your own Apple Developer account. Unsigned builds should disable code signing in the build configuration.
 
 ### macOS developer details
 

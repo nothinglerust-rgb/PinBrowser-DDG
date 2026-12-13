@@ -150,9 +150,9 @@ final class AIChatSettings: AIChatSettingsProvider {
         return try? decoder.decode(AttachMoreTabsPromotionSettings.self, from: jsonData).promotionStartDate
     }
 
-    var isAIChatEnabled: Bool {
-        keyValueStore.bool(.isAIChatEnabledKey, defaultValue: .isAIChatEnabledDefaultValue)
-    }
+    /// PinBrowser intentionally ships without AI features. Keep the upstream
+    /// implementation in the fork history, but never expose or activate it.
+    var isAIChatEnabled: Bool { false }
 
     var isAIChatBrowsingMenuUserSettingsEnabled: Bool {
         keyValueStore.bool(.showAIChatBrowsingMenuKey, defaultValue: .showAIChatBrowsingMenuDefaultValue)
