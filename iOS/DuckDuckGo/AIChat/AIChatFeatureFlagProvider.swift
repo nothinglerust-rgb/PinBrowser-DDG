@@ -18,6 +18,7 @@
 //
 
 import AIChat
+import PrivacyConfig
 import FeatureFlags_iOS
 
 struct AIChatFeatureFlagProvider: AIChatFeatureFlagProviding {
