@@ -30,8 +30,23 @@ jobs:
       - name: Configure PinBrowser identifiers
         run: cp iOS/Configuration/ExternalDeveloper.example.xcconfig iOS/Configuration/ExternalDeveloper.xcconfig
 
+      - name: Restore Xcode and Swift package caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .ci-cache/DerivedData
+            .ci-cache/SourcePackages
+          key: ${{ runner.os }}-xcode27-pinbrowser-${{ hashFiles('**/Package.resolved') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-xcode27-pinbrowser-${{ hashFiles('**/Package.resolved') }}-
+            ${{ runner.os }}-xcode27-pinbrowser-
+
       - name: Resolve Swift packages
-        run: xcodebuild -resolvePackageDependencies -workspace DuckDuckGo.xcworkspace -scheme "iOS Browser"
+        run: >-
+          xcodebuild -resolvePackageDependencies
+          -workspace DuckDuckGo.xcworkspace
+          -scheme "iOS Browser"
+          -clonedSourcePackagesDirPath .ci-cache/SourcePackages
 
       - name: Archive unsigned iOS app
         shell: bash
@@ -44,6 +59,8 @@ jobs:
             -configuration Release \
             -destination "generic/platform=iOS" \
             -archivePath "$GITHUB_WORKSPACE/build/PinBrowser.xcarchive" \
+            -derivedDataPath "$GITHUB_WORKSPACE/.ci-cache/DerivedData" \
+            -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/.ci-cache/SourcePackages" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" 2>&1 | tee build/archive.log
