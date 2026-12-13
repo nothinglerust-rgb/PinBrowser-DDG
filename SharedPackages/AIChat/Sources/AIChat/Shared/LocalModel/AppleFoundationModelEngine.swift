@@ -196,15 +196,6 @@ public final class AppleFoundationModelEngine: AIChatLocalModelEngine {
 
     @available(macOS 26.0, iOS 26.0, *)
     static func errorCode(for error: Error) -> AIChatLocalRunChunk.ErrorCode {
-        if #available(macOS 27.0, iOS 27.0, *), let error = error as? LanguageModelError {
-            switch error {
-            case .contextSizeExceeded: return .contextExceeded
-            case .rateLimited: return .rateLimited
-            case .guardrailViolation, .refusal: return .refused
-            case .unsupportedLanguageOrLocale: return .unsupportedLanguage
-            default: return .unknown
-            }
-        }
         if let error = error as? LanguageModelSession.GenerationError {
             switch error {
             case .exceededContextWindowSize: return .contextExceeded
