@@ -47,6 +47,17 @@ class AppUserDefaultsTests: XCTestCase {
         super.tearDown()
     }
 
+    func testWhenAutoClearHasNoStoredValueThenTabsAndDataAreClearedByDefault() {
+        let appUserDefaults = AppUserDefaults(groupName: testGroupName)
+        XCTAssertEqual(appUserDefaults.autoClearAction, [.tabs, .data])
+    }
+
+    func testWhenAutoClearIsExplicitlyDisabledThenItStaysDisabled() {
+        let appUserDefaults = AppUserDefaults(groupName: testGroupName)
+        appUserDefaults.autoClearAction = []
+        XCTAssertTrue(appUserDefaults.autoClearAction.isEmpty)
+    }
+
     func testWhenLinkPreviewsIsSetThenItIsPersisted() {
 
         let appUserDefaults = AppUserDefaults(groupName: testGroupName)

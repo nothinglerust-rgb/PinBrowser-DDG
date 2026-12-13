@@ -212,7 +212,10 @@ public class AppUserDefaults: AppSettings {
     var autoClearAction: FireRequest.Options {
         
         get {
-            let value = userDefaults?.integer(forKey: Keys.autoClearActionKey) ?? 0
+            // PinBrowser clears tabs and browsing data on each launch by default.
+            // An explicit stored value (including 0) always respects the user's choice.
+            let value = userDefaults?.object(forKey: Keys.autoClearActionKey) as? Int ??
+                (FireRequest.Options.tabs.union(.data).rawValue)
             return FireRequest.Options(rawValue: value)
         }
         
