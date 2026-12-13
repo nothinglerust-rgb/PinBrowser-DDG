@@ -57,10 +57,17 @@ jobs:
             -workspace DuckDuckGo.xcworkspace \
             -scheme "iOS Browser" \
             -configuration Release \
+            -sdk iphoneos \
             -destination "generic/platform=iOS" \
             -archivePath "$GITHUB_WORKSPACE/build/PinBrowser.xcarchive" \
             -derivedDataPath "$GITHUB_WORKSPACE/.ci-cache/DerivedData" \
             -clonedSourcePackagesDirPath "$GITHUB_WORKSPACE/.ci-cache/SourcePackages" \
+            TARGETED_DEVICE_FAMILY=1 \
+            SUPPORTED_PLATFORMS=iphoneos \
+            SUPPORTS_MACCATALYST=NO \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" 2>&1 | tee build/archive.log
@@ -70,6 +77,16 @@ jobs:
           set -euo pipefail
           APP_PATH="build/PinBrowser.xcarchive/Products/Applications/DuckDuckGo.app"
           test -d "$APP_PATH"
+          python3 - "$APP_PATH/Info.plist" <<'PYINFO'
+          import plistlib
+          import sys
+          with open(sys.argv[1], "rb") as plist_file:
+              info = plistlib.load(plist_file)
+          families = info.get("UIDeviceFamily", [])
+          if families != [1]:
+              raise SystemExit(f"Expected iPhone-only UIDeviceFamily [1], got {families!r}")
+          PYINFO
+          test -x "$APP_PATH/DuckDuckGo"
           mkdir -p build/Payload
           cp -R "$APP_PATH" build/Payload/PinBrowser.app
           (cd build && /usr/bin/zip -qry PinBrowser.ipa Payload)
