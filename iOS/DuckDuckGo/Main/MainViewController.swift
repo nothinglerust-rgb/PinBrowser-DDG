@@ -10501,22 +10501,8 @@ extension MainViewController {
 extension MainViewController: OnboardingDelegate {
 
     func presentSubscriptionPaywallFromOnboarding(from controller: UIViewController, onDismiss: @escaping () -> Void) {
-        // The onboarding continues with its own VPN setup, so skip the subscription onboarding after purchase.
-        let paywall = makeSubscriptionFlowViewController(
-            redirectURLComponents: SubscriptionURL.purchaseURLComponentsWithOrigin(SubscriptionFunnelOrigin.onboarding.rawValue),
-            includesPostPurchaseOnboarding: false,
-            subscriptionExperimentAttributionProvider: PaywallEntryExperimentAttributionProvider(
-                wrapping: DefaultSubscriptionExperimentAttributionProvider(featureFlagger: featureFlagger),
-                entry: PaywallEntryExperimentAttributionProvider.vpnOnboardingPaywallEntry
-            ),
-            onFlowEvent: { [weak self] event in
-                self?.contextualOnboardingPixelReporter.measureTryVPNPaywallEvent(event)
-            },
-            isPresentedFromOnboarding: true
-        )
-        let navigationController = OnboardingSubscriptionFlowNavigationController(rootViewController: paywall)
-        navigationController.onDismiss = onDismiss
-        controller.present(navigationController, animated: true)
+        // PinBrowser does not offer paid upgrades. Continue onboarding without presenting a paywall.
+        onDismiss()
     }
 
     func didStartOnboardingInterlude(_ interlude: OnboardingIntroStep.Interlude) {
@@ -10552,12 +10538,12 @@ extension MainViewController: OnboardingDelegate {
         // Now that linear onboarding has finished, run the unified-toggle-input
         // setup that was deferred at viewDidLoad.
         setUpUnifiedToggleInputIfNeeded()
-        if duckAIFireOnboardingFlow.state == .awaitingFirstResponse {
+        if aiChatSettings.isAIChatEnabled && duckAIFireOnboardingFlow.state == .awaitingFirstResponse {
             onboardingCompletedWithDuckAITransition(controller: controller)
             return
         }
 
-        if onboardingManager.currentOnboardingFlow == .duckAI && !aiChatSettings.isAIChatSearchInputUserSettingsEnabled {
+        if aiChatSettings.isAIChatEnabled && onboardingManager.currentOnboardingFlow == .duckAI && !aiChatSettings.isAIChatSearchInputUserSettingsEnabled {
             aiChatSettings.enableAIChatSearchInputUserSettings(enable: true)
         }
 

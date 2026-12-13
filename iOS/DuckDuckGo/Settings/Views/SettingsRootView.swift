@@ -75,8 +75,6 @@ struct SettingsRootView: View {
             }
             SettingsPrivacyProtectionsView()
                 .listRowBackground(Color(designSystemColor: .surfaceTertiary))
-            SettingsSubscriptionView().environmentObject(subscriptionNavigationCoordinator)
-                .listRowBackground(Color(designSystemColor: .surfaceTertiary))
             SettingsMainSettingsView()
                 .listRowBackground(Color(designSystemColor: .surfaceTertiary))
             SettingsNextStepsView()
@@ -116,8 +114,8 @@ struct SettingsRootView: View {
             }
 
             // Check if navigation is valid before triggering it
-            if case .subscriptionSettings = link, !canNavigateToSubscriptionSettings() {
-                // Don't navigate if there's no valid subscription settings to show
+            if case .subscriptionSettings = link {
+                // PinBrowser does not expose subscription settings.
                 return
             }
 
@@ -223,40 +221,22 @@ struct SettingsRootView: View {
                                                                  freeScanEntryPoint: freeScanEntryPoint)
                     .edgesIgnoringSafeArea(.bottom)
             } else {
-                SubscriptionPIRMoveToDesktopView()
+                EmptyView()
             }
         case .itr:
-            let model = SubscriptionITPViewModel(subscriptionManager: AppDependencyProvider.shared.subscriptionManager,
-                                                 userScriptsDependencies: viewModel.userScriptsDependencies,
-                                                 isInternalUser: AppDependencyProvider.shared.internalUserDecider.isInternalUser,
-                                                 featureFlagger: viewModel.featureFlagger)
-            SubscriptionITPView(viewModel: model)
-        case let .subscriptionFlow(redirectURLComponents):
-            subscriptionFlowNavigationDestination(redirectURLComponents: redirectURLComponents)
-                .environmentObject(subscriptionNavigationCoordinator)
-        case let .subscriptionPlanChangeFlow(redirectURLComponents):
-            subscriptionPlanChangeFlowNavigationDestination(redirectURLComponents: redirectURLComponents)
-                .environmentObject(subscriptionNavigationCoordinator)
-        case .subscriptionWelcome:
-            subscriptionFlowNavigationDestination(redirectURLComponents: nil,
-                                                  landingURL: AppDependencyProvider.shared.subscriptionManager.url(for: .welcome))
-                .environmentObject(subscriptionNavigationCoordinator)
-        case .restoreFlow:
-            emailFlowNavigationDestination()
+            EmptyView()
+        case .subscriptionFlow(_), .subscriptionPlanChangeFlow(_), .subscriptionWelcome, .restoreFlow:
+            EmptyView()
         case .duckPlayer:
             if viewModel.state.youTubeAdBlockingAvailable {
                 SettingsYouTubeAdBlockingView().environmentObject(viewModel)
             } else {
                 SettingsDuckPlayerView().environmentObject(viewModel)
             }
-        case let .netP(source, scrollToStrictRouting):
-            if scrollToStrictRouting {
-                NetworkProtectionVPNSettingsView(scrollsToStrictRouting: true)
-            } else {
-                NetworkProtectionRootView(source: source)
-            }
+        case .netP(_, _):
+            EmptyView()
         case .aiChat:
-            SettingsAIFeaturesView().environmentObject(viewModel)
+            EmptyView()
         case .privateSearch:
             PrivateSearchView().environmentObject(viewModel)
         case .appearance, .customizeAddressBarButton, .customizeToolbarButton:

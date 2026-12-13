@@ -43,7 +43,6 @@ struct SettingsMainSettingsView: View {
     static let viewBuilder = SettingsViewBuilder()
 
     let settingsArrangement: [SettingsEntry] = [
-        SettingsEntry(label: UserText.settingsAiFeatures, build: Self.viewBuilder.buildAIFeatures),
         SettingsEntry(label: UserText.settingsAppearanceSection, build: Self.viewBuilder.buildAppearence),
         SettingsEntry(label: UserText.settingsSync, build: Self.viewBuilder.buildSyncEntry),
         SettingsEntry(label: UserText.settingsLogins, build: Self.viewBuilder.buildPasswords),

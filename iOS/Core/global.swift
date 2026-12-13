@@ -26,7 +26,7 @@ public let isDebugBuild = false
 #endif
 
 public struct Global {
-    public static let appSettingsGroupName = "group.com.duckduckgo.app"
+    public static let appSettingsGroupName = groupIdPrefix + ".app"
 
     public static let groupIdPrefix: String = {
         let groupIdPrefixKey = "DuckDuckGoGroupIdentifierPrefix"

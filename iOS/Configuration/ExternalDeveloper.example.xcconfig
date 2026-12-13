@@ -4,5 +4,8 @@
 DEVELOPMENT_TEAM =
 APP_ID = com.nothinglerust.pinbrowser
 GROUP_ID_PREFIX = group.com.nothinglerust.pinbrowser
+SUBSCRIPTION_APP_GROUP = com.nothinglerust.pinbrowser.subscriptions
+VAULT_APP_GROUP = com.nothinglerust.pinbrowser.vault
 CODE_SIGN_STYLE = Automatic
 PROVISIONING_PROFILE_SPECIFIER =
+INFOPLIST_KEY_CFBundleDisplayName = PinBrowser

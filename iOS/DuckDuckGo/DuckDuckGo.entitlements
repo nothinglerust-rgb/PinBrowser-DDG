@@ -26,6 +26,7 @@
 		<string>$(GROUP_ID_PREFIX).app-configuration</string>
 		<string>$(GROUP_ID_PREFIX).vault</string>
 		<string>$(GROUP_ID_PREFIX).autofill</string>
+		<string>$(GROUP_ID_PREFIX).app</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>

@@ -1,6 +1,6 @@
-# DuckDuckGo Apple Browsers
+# PinBrowser (DuckDuckGo iOS fork)
 
-This repo contains the source code for the DuckDuckGo iOS and macOS browsers, and the libraries that are shared between them to provide cross-platform features.
+PinBrowser is an independent iOS browser fork based on DuckDuckGo's open-source Apple browser code. It retains the upstream WebKit browser, privacy protections, content blocking, bookmarks, favorites, and browser customization while disabling DuckDuckGo AI and hiding subscription, purchase, and paid-feature entry points from normal browser UI. PinBrowser-specific privacy and interface changes are maintained on this fork.
 
 ## Building
 

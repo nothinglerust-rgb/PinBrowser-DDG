@@ -47,9 +47,6 @@ struct ModalPromptProviders {
     var ordered: [ModalPromptProvider] {
         [
             appRatingPrompt,
-            winBackOffer,
-            subscriptionPromo,
-            subscriptionPromoExistingUser,
             newAddressBarPicker,
             defaultBrowser,
             whatsNew,
